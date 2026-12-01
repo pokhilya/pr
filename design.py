@@ -24,127 +24,126 @@ class Ui_MainWindow(object):
     def setupUi(self, MainWindow):
         if not MainWindow.objectName():
             MainWindow.setObjectName(u"MainWindow")
-        MainWindow.resize(420, 640)
-        MainWindow.setStyleSheet(u"#centralwidget { border-image: url(logo.jpg); }\n"
-"QGroupBox {background: rgba(255,255,255,200); border-radius: 8px; font-size: 13px;}")
+        MainWindow.resize(420, 644)
         self.centralwidget = QWidget(MainWindow)
         self.centralwidget.setObjectName(u"centralwidget")
         self.centralwidget.setStyleSheet(u"#centralwidget { border-image: url(logo.jpg); }\n"
 "QGroupBox { background: rgba(255,255,255,200); border-radius: 8px; }")
         self.verticalLayout = QVBoxLayout(self.centralwidget)
         self.verticalLayout.setObjectName(u"verticalLayout")
-        self.groupBox = QGroupBox(self.centralwidget)
-        self.groupBox.setObjectName(u"groupBox")
-        self.horizontalLayout = QHBoxLayout(self.groupBox)
+        self.groupMode = QGroupBox(self.centralwidget)
+        self.groupMode.setObjectName(u"groupMode")
+        self.horizontalLayout = QHBoxLayout(self.groupMode)
         self.horizontalLayout.setObjectName(u"horizontalLayout")
-        self.radioButton = QRadioButton(self.groupBox)
-        self.radioButton.setObjectName(u"radioButton")
+        self.radioAuto = QRadioButton(self.groupMode)
+        self.radioAuto.setObjectName(u"radioAuto")
+        self.radioAuto.setChecked(True)
 
-        self.horizontalLayout.addWidget(self.radioButton)
+        self.horizontalLayout.addWidget(self.radioAuto)
 
-        self.radioButton_2 = QRadioButton(self.groupBox)
-        self.radioButton_2.setObjectName(u"radioButton_2")
+        self.radioManual = QRadioButton(self.groupMode)
+        self.radioManual.setObjectName(u"radioManual")
 
-        self.horizontalLayout.addWidget(self.radioButton_2)
+        self.horizontalLayout.addWidget(self.radioManual)
 
 
-        self.verticalLayout.addWidget(self.groupBox)
+        self.verticalLayout.addWidget(self.groupMode)
 
-        self.groupBox_2 = QGroupBox(self.centralwidget)
-        self.groupBox_2.setObjectName(u"groupBox_2")
-        self.gridLayout = QGridLayout(self.groupBox_2)
+        self.groupInfo = QGroupBox(self.centralwidget)
+        self.groupInfo.setObjectName(u"groupInfo")
+        self.gridLayout = QGridLayout(self.groupInfo)
         self.gridLayout.setObjectName(u"gridLayout")
-        self.label_4 = QLabel(self.groupBox_2)
-        self.label_4.setObjectName(u"label_4")
+        self.lblFreeText = QLabel(self.groupInfo)
+        self.lblFreeText.setObjectName(u"lblFreeText")
 
-        self.gridLayout.addWidget(self.label_4, 1, 1, 1, 1)
+        self.gridLayout.addWidget(self.lblFreeText, 0, 0, 1, 1)
 
-        self.label = QLabel(self.groupBox_2)
-        self.label.setObjectName(u"label")
+        self.lblFree = QLabel(self.groupInfo)
+        self.lblFree.setObjectName(u"lblFree")
 
-        self.gridLayout.addWidget(self.label, 0, 0, 1, 1)
+        self.gridLayout.addWidget(self.lblFree, 0, 1, 1, 1)
 
-        self.label_5 = QLabel(self.groupBox_2)
-        self.label_5.setObjectName(u"label_5")
+        self.lblBusyText = QLabel(self.groupInfo)
+        self.lblBusyText.setObjectName(u"lblBusyText")
 
-        self.gridLayout.addWidget(self.label_5, 2, 0, 1, 1)
+        self.gridLayout.addWidget(self.lblBusyText, 1, 0, 1, 1)
 
-        self.label_3 = QLabel(self.groupBox_2)
-        self.label_3.setObjectName(u"label_3")
+        self.lblBusy = QLabel(self.groupInfo)
+        self.lblBusy.setObjectName(u"lblBusy")
 
-        self.gridLayout.addWidget(self.label_3, 1, 0, 1, 1)
+        self.gridLayout.addWidget(self.lblBusy, 1, 1, 1, 1)
 
-        self.label_6 = QLabel(self.groupBox_2)
-        self.label_6.setObjectName(u"label_6")
+        self.lblTotalText = QLabel(self.groupInfo)
+        self.lblTotalText.setObjectName(u"lblTotalText")
 
-        self.gridLayout.addWidget(self.label_6, 2, 1, 1, 1)
+        self.gridLayout.addWidget(self.lblTotalText, 2, 0, 1, 1)
 
-        self.label_8 = QLabel(self.groupBox_2)
-        self.label_8.setObjectName(u"label_8")
+        self.lblTotal = QLabel(self.groupInfo)
+        self.lblTotal.setObjectName(u"lblTotal")
 
-        self.gridLayout.addWidget(self.label_8, 3, 1, 1, 1)
+        self.gridLayout.addWidget(self.lblTotal, 2, 1, 1, 1)
 
-        self.label_2 = QLabel(self.groupBox_2)
-        self.label_2.setObjectName(u"label_2")
+        self.lblOpensText = QLabel(self.groupInfo)
+        self.lblOpensText.setObjectName(u"lblOpensText")
 
-        self.gridLayout.addWidget(self.label_2, 0, 1, 1, 1)
+        self.gridLayout.addWidget(self.lblOpensText, 3, 0, 1, 1)
 
-        self.label_7 = QLabel(self.groupBox_2)
-        self.label_7.setObjectName(u"label_7")
+        self.lblOpens = QLabel(self.groupInfo)
+        self.lblOpens.setObjectName(u"lblOpens")
 
-        self.gridLayout.addWidget(self.label_7, 3, 0, 1, 1)
+        self.gridLayout.addWidget(self.lblOpens, 3, 1, 1, 1)
 
 
-        self.verticalLayout.addWidget(self.groupBox_2)
+        self.verticalLayout.addWidget(self.groupInfo)
 
-        self.groupBox_3 = QGroupBox(self.centralwidget)
-        self.groupBox_3.setObjectName(u"groupBox_3")
-        self.horizontalLayout_2 = QHBoxLayout(self.groupBox_3)
+        self.groupSpots = QGroupBox(self.centralwidget)
+        self.groupSpots.setObjectName(u"groupSpots")
+        self.horizontalLayout_2 = QHBoxLayout(self.groupSpots)
         self.horizontalLayout_2.setObjectName(u"horizontalLayout_2")
-        self.label_9 = QLabel(self.groupBox_3)
-        self.label_9.setObjectName(u"label_9")
+        self.lblSpot1 = QLabel(self.groupSpots)
+        self.lblSpot1.setObjectName(u"lblSpot1")
 
-        self.horizontalLayout_2.addWidget(self.label_9)
+        self.horizontalLayout_2.addWidget(self.lblSpot1)
 
-        self.label_10 = QLabel(self.groupBox_3)
-        self.label_10.setObjectName(u"label_10")
+        self.lblSpot2 = QLabel(self.groupSpots)
+        self.lblSpot2.setObjectName(u"lblSpot2")
 
-        self.horizontalLayout_2.addWidget(self.label_10)
+        self.horizontalLayout_2.addWidget(self.lblSpot2)
 
-        self.label_11 = QLabel(self.groupBox_3)
-        self.label_11.setObjectName(u"label_11")
+        self.lblSpot3 = QLabel(self.groupSpots)
+        self.lblSpot3.setObjectName(u"lblSpot3")
 
-        self.horizontalLayout_2.addWidget(self.label_11)
+        self.horizontalLayout_2.addWidget(self.lblSpot3)
 
 
-        self.verticalLayout.addWidget(self.groupBox_3)
+        self.verticalLayout.addWidget(self.groupSpots)
 
-        self.groupBox_4 = QGroupBox(self.centralwidget)
-        self.groupBox_4.setObjectName(u"groupBox_4")
-        self.verticalLayout_2 = QVBoxLayout(self.groupBox_4)
+        self.groupBarrier = QGroupBox(self.centralwidget)
+        self.groupBarrier.setObjectName(u"groupBarrier")
+        self.verticalLayout_2 = QVBoxLayout(self.groupBarrier)
         self.verticalLayout_2.setObjectName(u"verticalLayout_2")
-        self.label_12 = QLabel(self.groupBox_4)
-        self.label_12.setObjectName(u"label_12")
+        self.lblBarrier = QLabel(self.groupBarrier)
+        self.lblBarrier.setObjectName(u"lblBarrier")
 
-        self.verticalLayout_2.addWidget(self.label_12)
+        self.verticalLayout_2.addWidget(self.lblBarrier)
 
         self.horizontalLayout_3 = QHBoxLayout()
         self.horizontalLayout_3.setObjectName(u"horizontalLayout_3")
-        self.pushButton = QPushButton(self.groupBox_4)
-        self.pushButton.setObjectName(u"pushButton")
+        self.btnOpen = QPushButton(self.groupBarrier)
+        self.btnOpen.setObjectName(u"btnOpen")
 
-        self.horizontalLayout_3.addWidget(self.pushButton)
+        self.horizontalLayout_3.addWidget(self.btnOpen)
 
-        self.pushButton_2 = QPushButton(self.groupBox_4)
-        self.pushButton_2.setObjectName(u"pushButton_2")
+        self.btnClose = QPushButton(self.groupBarrier)
+        self.btnClose.setObjectName(u"btnClose")
 
-        self.horizontalLayout_3.addWidget(self.pushButton_2)
+        self.horizontalLayout_3.addWidget(self.btnClose)
 
 
         self.verticalLayout_2.addLayout(self.horizontalLayout_3)
 
 
-        self.verticalLayout.addWidget(self.groupBox_4)
+        self.verticalLayout.addWidget(self.groupBarrier)
 
         MainWindow.setCentralWidget(self.centralwidget)
         self.menubar = QMenuBar(MainWindow)
@@ -160,26 +159,26 @@ class Ui_MainWindow(object):
     # setupUi
 
     def retranslateUi(self, MainWindow):
-        MainWindow.setWindowTitle(QCoreApplication.translate("MainWindow", u"MainWindow", None))
-        self.groupBox.setTitle(QCoreApplication.translate("MainWindow", u"GroupBox", None))
-        self.radioButton.setText(QCoreApplication.translate("MainWindow", u"RadioButton", None))
-        self.radioButton_2.setText(QCoreApplication.translate("MainWindow", u"RadioButton", None))
-        self.groupBox_2.setTitle(QCoreApplication.translate("MainWindow", u"GroupBox", None))
-        self.label_4.setText(QCoreApplication.translate("MainWindow", u"TextLabel", None))
-        self.label.setText(QCoreApplication.translate("MainWindow", u"TextLabel", None))
-        self.label_5.setText(QCoreApplication.translate("MainWindow", u"TextLabel", None))
-        self.label_3.setText(QCoreApplication.translate("MainWindow", u"TextLabel", None))
-        self.label_6.setText(QCoreApplication.translate("MainWindow", u"TextLabel", None))
-        self.label_8.setText(QCoreApplication.translate("MainWindow", u"TextLabel", None))
-        self.label_2.setText(QCoreApplication.translate("MainWindow", u"TextLabel", None))
-        self.label_7.setText(QCoreApplication.translate("MainWindow", u"TextLabel", None))
-        self.groupBox_3.setTitle(QCoreApplication.translate("MainWindow", u"GroupBox", None))
-        self.label_9.setText(QCoreApplication.translate("MainWindow", u"TextLabel", None))
-        self.label_10.setText(QCoreApplication.translate("MainWindow", u"TextLabel", None))
-        self.label_11.setText(QCoreApplication.translate("MainWindow", u"TextLabel", None))
-        self.groupBox_4.setTitle(QCoreApplication.translate("MainWindow", u"GroupBox", None))
-        self.label_12.setText(QCoreApplication.translate("MainWindow", u"TextLabel", None))
-        self.pushButton.setText(QCoreApplication.translate("MainWindow", u"PushButton", None))
-        self.pushButton_2.setText(QCoreApplication.translate("MainWindow", u"PushButton", None))
+        MainWindow.setWindowTitle(QCoreApplication.translate("MainWindow", u"\u0410\u0432\u0442\u043e\u043c\u0430\u0442\u0438\u0447\u0435\u0441\u043a\u0430\u044f \u043f\u0430\u0440\u043a\u043e\u0432\u043a\u0430", None))
+        self.groupMode.setTitle(QCoreApplication.translate("MainWindow", u"\u0420\u0435\u0436\u0438\u043c \u0440\u0430\u0431\u043e\u0442\u044b", None))
+        self.radioAuto.setText(QCoreApplication.translate("MainWindow", u"\u0410\u0432\u0442\u043e\u043c\u0430\u0442\u0438\u0447\u0435\u0441\u043a\u0438\u0439", None))
+        self.radioManual.setText(QCoreApplication.translate("MainWindow", u"\u0420\u0443\u0447\u043d\u043e\u0439", None))
+        self.groupInfo.setTitle(QCoreApplication.translate("MainWindow", u"\u0418\u043d\u0444\u043e\u0440\u043c\u0430\u0446\u0438\u044f", None))
+        self.lblFreeText.setText(QCoreApplication.translate("MainWindow", u"\u0421\u0432\u043e\u0431\u043e\u0434\u043d\u043e \u043c\u0435\u0441\u0442:", None))
+        self.lblFree.setText(QCoreApplication.translate("MainWindow", u"0", None))
+        self.lblBusyText.setText(QCoreApplication.translate("MainWindow", u"\u0417\u0430\u043d\u044f\u0442\u043e \u043c\u0435\u0441\u0442:", None))
+        self.lblBusy.setText(QCoreApplication.translate("MainWindow", u"0", None))
+        self.lblTotalText.setText(QCoreApplication.translate("MainWindow", u"\u0412\u0441\u0435\u0433\u043e \u043c\u0435\u0441\u0442:", None))
+        self.lblTotal.setText(QCoreApplication.translate("MainWindow", u"3", None))
+        self.lblOpensText.setText(QCoreApplication.translate("MainWindow", u"\u041e\u0442\u043a\u0440\u044b\u0442\u0438\u0439 \u0448\u043b\u0430\u0433\u0431\u0430\u0443\u043c\u0430:", None))
+        self.lblOpens.setText(QCoreApplication.translate("MainWindow", u"0", None))
+        self.groupSpots.setTitle(QCoreApplication.translate("MainWindow", u"\u041c\u0435\u0441\u0442\u0430", None))
+        self.lblSpot1.setText(QCoreApplication.translate("MainWindow", u"\u041c\u0435\u0441\u0442\u043e 1", None))
+        self.lblSpot2.setText(QCoreApplication.translate("MainWindow", u"\u041c\u0435\u0441\u0442\u043e 2", None))
+        self.lblSpot3.setText(QCoreApplication.translate("MainWindow", u"\u041c\u0435\u0441\u0442\u043e 3", None))
+        self.groupBarrier.setTitle(QCoreApplication.translate("MainWindow", u"\u0428\u043b\u0430\u0433\u0431\u0430\u0443\u043c", None))
+        self.lblBarrier.setText(QCoreApplication.translate("MainWindow", u"\u0421\u043e\u0441\u0442\u043e\u044f\u043d\u0438\u0435: \u0437\u0430\u043a\u0440\u044b\u0442", None))
+        self.btnOpen.setText(QCoreApplication.translate("MainWindow", u"\u041e\u0442\u043a\u0440\u044b\u0442\u044c", None))
+        self.btnClose.setText(QCoreApplication.translate("MainWindow", u"\u0417\u0430\u043a\u0440\u044b\u0442\u044c", None))
     # retranslateUi
 

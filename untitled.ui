@@ -7,15 +7,11 @@
     <x>0</x>
     <y>0</y>
     <width>420</width>
-    <height>640</height>
+    <height>644</height>
    </rect>
   </property>
   <property name="windowTitle">
-   <string>MainWindow</string>
-  </property>
-  <property name="styleSheet">
-   <string notr="true">#centralwidget { border-image: url(logo.jpg); }
-QGroupBox {background: rgba(255,255,255,200); border-radius: 8px; font-size: 13px;}</string>
+   <string>Автоматическая парковка</string>
   </property>
   <widget class="QWidget" name="centralwidget">
    <property name="styleSheet">
@@ -24,22 +20,25 @@ QGroupBox { background: rgba(255,255,255,200); border-radius: 8px; }</string>
    </property>
    <layout class="QVBoxLayout" name="verticalLayout">
     <item>
-     <widget class="QGroupBox" name="groupBox">
+     <widget class="QGroupBox" name="groupMode">
       <property name="title">
-       <string>GroupBox</string>
+       <string>Режим работы</string>
       </property>
       <layout class="QHBoxLayout" name="horizontalLayout">
        <item>
-        <widget class="QRadioButton" name="radioButton">
+        <widget class="QRadioButton" name="radioAuto">
          <property name="text">
-          <string>RadioButton</string>
+          <string>Автоматический</string>
+         </property>
+         <property name="checked">
+          <bool>true</bool>
          </property>
         </widget>
        </item>
        <item>
-        <widget class="QRadioButton" name="radioButton_2">
+        <widget class="QRadioButton" name="radioManual">
          <property name="text">
-          <string>RadioButton</string>
+          <string>Ручной</string>
          </property>
         </widget>
        </item>
@@ -47,64 +46,64 @@ QGroupBox { background: rgba(255,255,255,200); border-radius: 8px; }</string>
      </widget>
     </item>
     <item>
-     <widget class="QGroupBox" name="groupBox_2">
+     <widget class="QGroupBox" name="groupInfo">
       <property name="title">
-       <string>GroupBox</string>
+       <string>Информация</string>
       </property>
       <layout class="QGridLayout" name="gridLayout">
-       <item row="1" column="1">
-        <widget class="QLabel" name="label_4">
-         <property name="text">
-          <string>TextLabel</string>
-         </property>
-        </widget>
-       </item>
        <item row="0" column="0">
-        <widget class="QLabel" name="label">
+        <widget class="QLabel" name="lblFreeText">
          <property name="text">
-          <string>TextLabel</string>
-         </property>
-        </widget>
-       </item>
-       <item row="2" column="0">
-        <widget class="QLabel" name="label_5">
-         <property name="text">
-          <string>TextLabel</string>
-         </property>
-        </widget>
-       </item>
-       <item row="1" column="0">
-        <widget class="QLabel" name="label_3">
-         <property name="text">
-          <string>TextLabel</string>
-         </property>
-        </widget>
-       </item>
-       <item row="2" column="1">
-        <widget class="QLabel" name="label_6">
-         <property name="text">
-          <string>TextLabel</string>
-         </property>
-        </widget>
-       </item>
-       <item row="3" column="1">
-        <widget class="QLabel" name="label_8">
-         <property name="text">
-          <string>TextLabel</string>
+          <string>Свободно мест:</string>
          </property>
         </widget>
        </item>
        <item row="0" column="1">
-        <widget class="QLabel" name="label_2">
+        <widget class="QLabel" name="lblFree">
          <property name="text">
-          <string>TextLabel</string>
+          <string>0</string>
+         </property>
+        </widget>
+       </item>
+       <item row="1" column="0">
+        <widget class="QLabel" name="lblBusyText">
+         <property name="text">
+          <string>Занято мест:</string>
+         </property>
+        </widget>
+       </item>
+       <item row="1" column="1">
+        <widget class="QLabel" name="lblBusy">
+         <property name="text">
+          <string>0</string>
+         </property>
+        </widget>
+       </item>
+       <item row="2" column="0">
+        <widget class="QLabel" name="lblTotalText">
+         <property name="text">
+          <string>Всего мест:</string>
+         </property>
+        </widget>
+       </item>
+       <item row="2" column="1">
+        <widget class="QLabel" name="lblTotal">
+         <property name="text">
+          <string>3</string>
          </property>
         </widget>
        </item>
        <item row="3" column="0">
-        <widget class="QLabel" name="label_7">
+        <widget class="QLabel" name="lblOpensText">
          <property name="text">
-          <string>TextLabel</string>
+          <string>Открытий шлагбаума:</string>
+         </property>
+        </widget>
+       </item>
+       <item row="3" column="1">
+        <widget class="QLabel" name="lblOpens">
+         <property name="text">
+          <string>0</string>
          </property>
         </widget>
        </item>
@@ -112,29 +111,29 @@ QGroupBox { background: rgba(255,255,255,200); border-radius: 8px; }</string>
      </widget>
     </item>
     <item>
-     <widget class="QGroupBox" name="groupBox_3">
+     <widget class="QGroupBox" name="groupSpots">
       <property name="title">
-       <string>GroupBox</string>
+       <string>Места</string>
       </property>
       <layout class="QHBoxLayout" name="horizontalLayout_2">
        <item>
-        <widget class="QLabel" name="label_9">
+        <widget class="QLabel" name="lblSpot1">
          <property name="text">
-          <string>TextLabel</string>
+          <string>Место 1</string>
          </property>
         </widget>
        </item>
        <item>
-        <widget class="QLabel" name="label_10">
+        <widget class="QLabel" name="lblSpot2">
          <property name="text">
-          <string>TextLabel</string>
+          <string>Место 2</string>
          </property>
         </widget>
        </item>
        <item>
-        <widget class="QLabel" name="label_11">
+        <widget class="QLabel" name="lblSpot3">
          <property name="text">
-          <string>TextLabel</string>
+          <string>Место 3</string>
          </property>
         </widget>
        </item>
@@ -142,31 +141,31 @@ QGroupBox { background: rgba(255,255,255,200); border-radius: 8px; }</string>
      </widget>
     </item>
     <item>
-     <widget class="QGroupBox" name="groupBox_4">
+     <widget class="QGroupBox" name="groupBarrier">
       <property name="title">
-       <string>GroupBox</string>
+       <string>Шлагбаум</string>
       </property>
       <layout class="QVBoxLayout" name="verticalLayout_2">
        <item>
-        <widget class="QLabel" name="label_12">
+        <widget class="QLabel" name="lblBarrier">
          <property name="text">
-          <string>TextLabel</string>
+          <string>Состояние: закрыт</string>
          </property>
         </widget>
        </item>
        <item>
         <layout class="QHBoxLayout" name="horizontalLayout_3">
          <item>
-          <widget class="QPushButton" name="pushButton">
+          <widget class="QPushButton" name="btnOpen">
            <property name="text">
-            <string>PushButton</string>
+            <string>Открыть</string>
            </property>
           </widget>
          </item>
          <item>
-          <widget class="QPushButton" name="pushButton_2">
+          <widget class="QPushButton" name="btnClose">
            <property name="text">
-            <string>PushButton</string>
+            <string>Закрыть</string>
            </property>
           </widget>
          </item>
