@@ -2,12 +2,15 @@
 <ui version="4.0">
  <class>MainWindow</class>
  <widget class="QMainWindow" name="MainWindow">
+  <property name="enabled">
+   <bool>true</bool>
+  </property>
   <property name="geometry">
    <rect>
     <x>0</x>
     <y>0</y>
     <width>420</width>
-    <height>644</height>
+    <height>677</height>
    </rect>
   </property>
   <property name="windowTitle">
@@ -16,10 +19,33 @@
   <widget class="QWidget" name="centralwidget">
    <property name="styleSheet">
     <string notr="true">#centralwidget { border-image: url(logo.jpg); }
-QGroupBox { background: rgba(255,255,255,200); border-radius: 8px; }</string>
+* { font-family: &quot;Segoe UI&quot;; color: #eef4ff; }
+QGroupBox { background: rgba(10, 28, 60, 170); border: 1px solid rgba(255,255,255,45); border-radius: 10px; margin-top: 0px; padding: 26px 8px 6px 8px; font-size: 13px; }
+QGroupBox::title { subcontrol-origin: padding; subcontrol-position: top left; left: 12px; top: 6px; color: #9fc9ff; }
+QLabel, QRadioButton { background: transparent; font-size: 13px; }
+#lblFree, #lblBusy, #lblTotal, #lblOpens { font-size: 20px; font-weight: bold; }
+#lblFree { color: #8fe3a2; }
+#lblBusy { color: #ff9e9e; }
+#lblSpot1, #lblSpot2, #lblSpot3 { background: rgba(70, 200, 120, 70); border: 1px solid rgba(140, 240, 170, 150); border-radius: 8px; min-height: 40px; }
+#lblBarrier { font-size: 15px; font-weight: bold; color: #ff9e9e; }
+QPushButton { min-height: 32px; border-radius: 8px; background: rgba(255,255,255,30); border: 1px solid rgba(255,255,255,90); font-size: 13px; }
+QPushButton:hover { background: rgba(255,255,255,60); }
+QPushButton:disabled { color: rgba(255,255,255,90); border-color: rgba(255,255,255,40); }</string>
    </property>
-   <layout class="QVBoxLayout" name="verticalLayout">
-    <item>
+   <layout class="QGridLayout" name="gridLayout_2">
+    <property name="leftMargin">
+     <number>14</number>
+    </property>
+    <property name="topMargin">
+     <number>14</number>
+    </property>
+    <property name="rightMargin">
+     <number>14</number>
+    </property>
+    <property name="bottomMargin">
+     <number>14</number>
+    </property>
+    <item row="0" column="0">
      <widget class="QGroupBox" name="groupMode">
       <property name="title">
        <string>Режим работы</string>
@@ -45,7 +71,7 @@ QGroupBox { background: rgba(255,255,255,200); border-radius: 8px; }</string>
       </layout>
      </widget>
     </item>
-    <item>
+    <item row="1" column="0">
      <widget class="QGroupBox" name="groupInfo">
       <property name="title">
        <string>Информация</string>
@@ -63,6 +89,9 @@ QGroupBox { background: rgba(255,255,255,200); border-radius: 8px; }</string>
          <property name="text">
           <string>0</string>
          </property>
+         <property name="alignment">
+          <set>Qt::AlignmentFlag::AlignCenter</set>
+         </property>
         </widget>
        </item>
        <item row="1" column="0">
@@ -76,6 +105,9 @@ QGroupBox { background: rgba(255,255,255,200); border-radius: 8px; }</string>
         <widget class="QLabel" name="lblBusy">
          <property name="text">
           <string>0</string>
+         </property>
+         <property name="alignment">
+          <set>Qt::AlignmentFlag::AlignCenter</set>
          </property>
         </widget>
        </item>
@@ -91,6 +123,9 @@ QGroupBox { background: rgba(255,255,255,200); border-radius: 8px; }</string>
          <property name="text">
           <string>3</string>
          </property>
+         <property name="alignment">
+          <set>Qt::AlignmentFlag::AlignCenter</set>
+         </property>
         </widget>
        </item>
        <item row="3" column="0">
@@ -105,12 +140,15 @@ QGroupBox { background: rgba(255,255,255,200); border-radius: 8px; }</string>
          <property name="text">
           <string>0</string>
          </property>
+         <property name="alignment">
+          <set>Qt::AlignmentFlag::AlignCenter</set>
+         </property>
         </widget>
        </item>
       </layout>
      </widget>
     </item>
-    <item>
+    <item row="2" column="0">
      <widget class="QGroupBox" name="groupSpots">
       <property name="title">
        <string>Места</string>
@@ -121,12 +159,18 @@ QGroupBox { background: rgba(255,255,255,200); border-radius: 8px; }</string>
          <property name="text">
           <string>Место 1</string>
          </property>
+         <property name="alignment">
+          <set>Qt::AlignmentFlag::AlignCenter</set>
+         </property>
         </widget>
        </item>
        <item>
         <widget class="QLabel" name="lblSpot2">
          <property name="text">
           <string>Место 2</string>
+         </property>
+         <property name="alignment">
+          <set>Qt::AlignmentFlag::AlignCenter</set>
          </property>
         </widget>
        </item>
@@ -135,12 +179,15 @@ QGroupBox { background: rgba(255,255,255,200); border-radius: 8px; }</string>
          <property name="text">
           <string>Место 3</string>
          </property>
+         <property name="alignment">
+          <set>Qt::AlignmentFlag::AlignCenter</set>
+         </property>
         </widget>
        </item>
       </layout>
      </widget>
     </item>
-    <item>
+    <item row="3" column="0">
      <widget class="QGroupBox" name="groupBarrier">
       <property name="title">
        <string>Шлагбаум</string>
@@ -150,6 +197,9 @@ QGroupBox { background: rgba(255,255,255,200); border-radius: 8px; }</string>
         <widget class="QLabel" name="lblBarrier">
          <property name="text">
           <string>Состояние: закрыт</string>
+         </property>
+         <property name="alignment">
+          <set>Qt::AlignmentFlag::AlignCenter</set>
          </property>
         </widget>
        </item>

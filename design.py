@@ -24,13 +24,27 @@ class Ui_MainWindow(object):
     def setupUi(self, MainWindow):
         if not MainWindow.objectName():
             MainWindow.setObjectName(u"MainWindow")
-        MainWindow.resize(420, 644)
+        MainWindow.setEnabled(True)
+        MainWindow.resize(420, 677)
         self.centralwidget = QWidget(MainWindow)
         self.centralwidget.setObjectName(u"centralwidget")
         self.centralwidget.setStyleSheet(u"#centralwidget { border-image: url(logo.jpg); }\n"
-"QGroupBox { background: rgba(255,255,255,200); border-radius: 8px; }")
-        self.verticalLayout = QVBoxLayout(self.centralwidget)
-        self.verticalLayout.setObjectName(u"verticalLayout")
+"* { font-family: \"Segoe UI\"; color: #eef4ff; }\n"
+"QGroupBox { background: rgba(10, 28, 60, 170); border: 1px solid rgba(255,255,255,45); border-radius: 10px; margin-top: 0px; padding: 26px 8px 6px 8px; font-size: 13px; }\n"
+"QGroupBox::title { subcontrol-origin: padding; subcontrol-position: top left; left: 12px; top: 6px; color: #9fc9ff; }\n"
+"QLabel, QRadioButton { background: transparent; font-size: 13px; }\n"
+"#lblFree, #lblBusy, #lblTotal, #lblOpens { font-size: 20px; font-weight: bold; }\n"
+"#lblFree { color: #8fe3a2; }\n"
+"#lblBusy { color: #ff9e9e; }\n"
+"#lblSpot1, #lblSpot2, #lblSpot3 { background: rgba(70, 200, 120, 70); border: 1px solid rgba(140, 240, 170, 150); border-radius: 8px; min-height: 40px; }\n"
+"#lblBarrier { font-size: 15px; font-weight: bold; color: #ff9e9e; }\n"
+"QPushButton { min-height: 32px; border-radius: 8px; background: rgba(255,255,255,30); border: 1px solid rgba(255,255,255,90); font-size: 13px; }\n"
+"QPushButton:hover { ba"
+                        "ckground: rgba(255,255,255,60); }\n"
+"QPushButton:disabled { color: rgba(255,255,255,90); border-color: rgba(255,255,255,40); }")
+        self.gridLayout_2 = QGridLayout(self.centralwidget)
+        self.gridLayout_2.setObjectName(u"gridLayout_2")
+        self.gridLayout_2.setContentsMargins(14, 14, 14, 14)
         self.groupMode = QGroupBox(self.centralwidget)
         self.groupMode.setObjectName(u"groupMode")
         self.horizontalLayout = QHBoxLayout(self.groupMode)
@@ -47,7 +61,7 @@ class Ui_MainWindow(object):
         self.horizontalLayout.addWidget(self.radioManual)
 
 
-        self.verticalLayout.addWidget(self.groupMode)
+        self.gridLayout_2.addWidget(self.groupMode, 0, 0, 1, 1)
 
         self.groupInfo = QGroupBox(self.centralwidget)
         self.groupInfo.setObjectName(u"groupInfo")
@@ -60,6 +74,7 @@ class Ui_MainWindow(object):
 
         self.lblFree = QLabel(self.groupInfo)
         self.lblFree.setObjectName(u"lblFree")
+        self.lblFree.setAlignment(Qt.AlignmentFlag.AlignCenter)
 
         self.gridLayout.addWidget(self.lblFree, 0, 1, 1, 1)
 
@@ -70,6 +85,7 @@ class Ui_MainWindow(object):
 
         self.lblBusy = QLabel(self.groupInfo)
         self.lblBusy.setObjectName(u"lblBusy")
+        self.lblBusy.setAlignment(Qt.AlignmentFlag.AlignCenter)
 
         self.gridLayout.addWidget(self.lblBusy, 1, 1, 1, 1)
 
@@ -80,6 +96,7 @@ class Ui_MainWindow(object):
 
         self.lblTotal = QLabel(self.groupInfo)
         self.lblTotal.setObjectName(u"lblTotal")
+        self.lblTotal.setAlignment(Qt.AlignmentFlag.AlignCenter)
 
         self.gridLayout.addWidget(self.lblTotal, 2, 1, 1, 1)
 
@@ -90,11 +107,12 @@ class Ui_MainWindow(object):
 
         self.lblOpens = QLabel(self.groupInfo)
         self.lblOpens.setObjectName(u"lblOpens")
+        self.lblOpens.setAlignment(Qt.AlignmentFlag.AlignCenter)
 
         self.gridLayout.addWidget(self.lblOpens, 3, 1, 1, 1)
 
 
-        self.verticalLayout.addWidget(self.groupInfo)
+        self.gridLayout_2.addWidget(self.groupInfo, 1, 0, 1, 1)
 
         self.groupSpots = QGroupBox(self.centralwidget)
         self.groupSpots.setObjectName(u"groupSpots")
@@ -102,21 +120,24 @@ class Ui_MainWindow(object):
         self.horizontalLayout_2.setObjectName(u"horizontalLayout_2")
         self.lblSpot1 = QLabel(self.groupSpots)
         self.lblSpot1.setObjectName(u"lblSpot1")
+        self.lblSpot1.setAlignment(Qt.AlignmentFlag.AlignCenter)
 
         self.horizontalLayout_2.addWidget(self.lblSpot1)
 
         self.lblSpot2 = QLabel(self.groupSpots)
         self.lblSpot2.setObjectName(u"lblSpot2")
+        self.lblSpot2.setAlignment(Qt.AlignmentFlag.AlignCenter)
 
         self.horizontalLayout_2.addWidget(self.lblSpot2)
 
         self.lblSpot3 = QLabel(self.groupSpots)
         self.lblSpot3.setObjectName(u"lblSpot3")
+        self.lblSpot3.setAlignment(Qt.AlignmentFlag.AlignCenter)
 
         self.horizontalLayout_2.addWidget(self.lblSpot3)
 
 
-        self.verticalLayout.addWidget(self.groupSpots)
+        self.gridLayout_2.addWidget(self.groupSpots, 2, 0, 1, 1)
 
         self.groupBarrier = QGroupBox(self.centralwidget)
         self.groupBarrier.setObjectName(u"groupBarrier")
@@ -124,6 +145,7 @@ class Ui_MainWindow(object):
         self.verticalLayout_2.setObjectName(u"verticalLayout_2")
         self.lblBarrier = QLabel(self.groupBarrier)
         self.lblBarrier.setObjectName(u"lblBarrier")
+        self.lblBarrier.setAlignment(Qt.AlignmentFlag.AlignCenter)
 
         self.verticalLayout_2.addWidget(self.lblBarrier)
 
@@ -143,7 +165,7 @@ class Ui_MainWindow(object):
         self.verticalLayout_2.addLayout(self.horizontalLayout_3)
 
 
-        self.verticalLayout.addWidget(self.groupBarrier)
+        self.gridLayout_2.addWidget(self.groupBarrier, 3, 0, 1, 1)
 
         MainWindow.setCentralWidget(self.centralwidget)
         self.menubar = QMenuBar(MainWindow)
